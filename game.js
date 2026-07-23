@@ -14,7 +14,7 @@ const WALK_STEP_MS      = 260;
 const BURST_MS          = 1000;
 const PRC_SHOW_MS       = 1600;
 const NEXT_ROUND_MS     = 300;
-const LAVA_INTERVAL_MS  = 10000;
+const LAVA_INTERVAL      = { easy:26000, medium:34000, hard:42000 };
 
 const BOT_THINK = {
   easy:   { minFrac:.55, maxFrac:.95, correctChance:.65 },
@@ -312,7 +312,7 @@ function startLava(){
       if(!p.eliminated && !p.finished && p.pos>0 && p.pos<=lavaLevel) eliminatePlayer(p);
     });
     if(lavaLevel>=BOARD_SIZE){ stopAll(); showWinScreen(null); }
-  }, LAVA_INTERVAL_MS);
+  }, LAVA_INTERVAL[difficulty]||30000);
 }
 function consumeCell(val){
   const el=document.querySelector(`.cell[data-cell="${val}"]`);
